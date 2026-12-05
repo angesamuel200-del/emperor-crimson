@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index ISTC Polytechnique</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #000; }
+    a { color: #000; text-decoration: none; font-weight: bold; }
+    a:hover { color: #000; text-decoration: underline; }
+    summary { cursor: pointer; font-weight: bold; color: #000; }
+    iframe { border: 1px solid #000; }
+    marquee { color: #000; font-weight: bold; }
+    h2 { color: #000; }
+    section { margin-bottom: 30px; }
+    section p, section li { text-align: justify; line-height: 1.5; color: #000; }
+    section li { margin-bottom: 8px; }
+    .slider { position: relative; width: 349px; height: 212px; margin: 0 auto; overflow: hidden; }
+    .slider img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; animation: fondu 9s infinite; }
+    .slider img:nth-child(2) { animation-delay: 3s; }
+    .slider img:nth-child(3) { animation-delay: 6s; }
+    .slider:hover img { animation-play-state: paused; }
+    @keyframes fondu {
+      0% { opacity: 0; }
+      8% { opacity: 1; }
+      33% { opacity: 1; }
+      41% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .defil { width: 90%; height: 300px; margin: 0 auto; padding: 0 15px; box-sizing: border-box;
+             overflow-y: scroll; border: 1px solid #000; scroll-behavior: smooth; }
+    section { min-height: 260px; }
+    #horloge { text-align: center; font-weight: bold; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <table cellspacing="0" border="1" width="100%">
+    <colgroup>
+      <col width="2%">
+      <col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%"><col width="8%">
+      <col width="2%">
+    </colgroup>
+    <tr>
+      <td colspan="4" height="150" align="center">
+      <img src="images/ae logo.jpeg" alt="" width="340" height="356" border="0"/></td>
+      <td colspan="10" align="center"><div class="slider">
+          <img src="images/logo eain.jpeg" alt="Logo EAIN">
+          <img src="images/logo ej.jpeg" alt="Logo EJ">
+          <img src="images/pm.png" alt="Logo EPM">
+        </div>
+      </td>
+    </tr>
+    <tr align="center">
+      <td height="40">&nbsp;</td>
+      <td colspan="4"><nav><a href="accueil.html">Accueil</a></nav></td>
+      <td colspan="4"><nav><a href="forum.html">Forum</a></nav></td>
+      <td colspan="4"><nav><a href="https://istcpolytechnique-ci.com/" target="_blank" rel="noopener">ISTC Polytechnique</a></nav></td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td colspan="4" height="40" align="center">
+        <div id="horloge"></div>
+      </td>
+      <td colspan="10">
+        <marquee onmouseover="this.stop()" onmouseout="this.start()">Information défilante : Projet de fin d’UE – HTML5 &amp; CSS3</marquee>
+      </td>
+    </tr>
+
+    <tr>
+      <td colspan="4" height="600" valign="top">
+        <aside>
+          <p align="center">
+            &#10070; <a href="#president" onclick="return allerA('president')">Président</a><br>
+            <br>
+            &#10070; <a href="#bureau" onclick="return allerA('bureau')">Bureau</a><br>
+            <br>
+            &#10070; <a href="#activites" onclick="return allerA('activites')">Activités</a>
+          </p>
+        </aside>
+      </td>
+
+      <td colspan="10" valign="top">
+        <main>
+          <p align="center">
+            <iframe id="cadre" name="cadre" src="home.html" title="Bienvenue sur le site de l'Association des Étudiants de l'Institut des Sciences et Techniques de la Communication (ISTC Polytechnique)." width="90%" height="250"></iframe>
+          </p>
+          <nav>
+            <table cellspacing="0" width="90%" align="center">
+              <tr align="center">
+                <td><a href="home.html" target="cadre" onclick="return chargerCadre('home.html')">Home</a></td>
+                <td><a href="president.html" target="cadre" onclick="return chargerCadre('president.html')">Président</a></td>
+                <td><a href="bureau.html" target="cadre" onclick="return chargerCadre('bureau.html')">Bureau</a></td>
+                <td><a href="activites.html" target="cadre" onclick="return chargerCadre('activites.html')">Activités</a></td>
+              </tr>
+            </table>
+          </nav>
+          <div class="defil" id="defil">
+            <section id="president">
+              <h2>Président</h2>
+              <p>
+                À la tête de l’Association des Étudiants de l’ISTC Polytechnique se trouve la Présidente de l’AE.
+                Elle pilote l’action du bureau, sert de lien entre les étudiants et la direction de l’institut,
+                et s’assure que chaque événement se déroule dans de bonnes conditions. Sa mission est de faire
+                entendre les attentes des étudiants, de rassembler les cinq écoles autour de valeurs communes
+                d’ambition, d’excellence et de passion, et d’initier chaque année des projets qui dynamisent
+                la vie sur le campus.
+              </p>
+            </section>
+
+            <section id="bureau">
+              <h2>Bureau</h2>
+              <p>
+                Le bureau de l’AE ISTC est l’équipe chargée de faire vivre l’association et de coordonner
+                ses actions au quotidien. Il réunit :
+              </p>
+              <ul>
+                <li>la Présidente de l’AE, qui conduit l’équipe et fixe les orientations ;</li>
+                <li>le Vice-président, qui assiste la présidente et assure son intérim en cas d’absence ;</li>
+                <li>le 2e Vice-président, qui soutient la présidence et prend en charge la coordination de certaines activités ;</li>
+                <li>le Secrétaire général, qui veille à l’organisation interne et au suivi administratif ;</li>
+                <li>le Secrétaire, qui rédige les comptes rendus et assure la gestion des documents.</li>
+              </ul>
+            </section>
+
+            <section id="activites">
+              <h2>Activités              </h2>
+              <ul>
+                <li><strong>L’Akwaba</strong></li>
+                <li><strong>Le Tournoi du Communicateur</strong></li>
+                <li><strong>Le Gala du Polytechnicien</strong></li>
+                <li><strong>Le Com’beach</strong></li>
+              </ul>
+            </section>
+          </div>
+
+        </main>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="14" height="40">
+        <footer>
+          <details>
+            <summary>Web master: KOFFI ANGE SAMUEL</summary>
+            <a href="cv.html">
+            <iframe src="cv.html" title="CV du webmaster" width="100%" height="400"></iframe>
+          </a> </details>
+        </footer>
+      </td>
+    </tr>
+
+  </table>
+
+  <script>
+    function ouvrirForum() {
+      window.open("forum.html", "fenetreForum",
+        "width=620,height=700,left=200,top=50,scrollbars=yes,resizable=yes");
+      return false;
+    }
+
+
+    function ouvrirISTC() {
+      window.open("https://istcpolytechnique-ci.com/", "_blank", "noopener");
+      return false;
+    }
+
+    function allerA(id) {
+      var zone = document.getElementById("defil");
+      var cible = document.getElementById(id);
+      var decalage = cible.getBoundingClientRect().top - zone.getBoundingClientRect().top;
+      zone.scrollTo({ top: zone.scrollTop + decalage, behavior: "smooth" });
+      return false;
+    }
+
+    function chargerCadre(fichier) {
+      document.getElementById("cadre").src = fichier;
+      return false;
+    }
+	  
+    function majHorloge() {
+      var d = new Date();
+      var jj = String(d.getDate()).padStart(2, "0");
+      var mm = String(d.getMonth() + 1).padStart(2, "0");
+      var aaaa = d.getFullYear();
+      var h = d.getHours();
+      var min = String(d.getMinutes()).padStart(2, "0");
+      var sec = String(d.getSeconds()).padStart(2, "0");
+      document.getElementById("horloge").innerHTML =
+        jj + "/" + mm + "/" + aaaa + "<br>" + h + ":" + min + ":" + sec;
+    }
+    majHorloge();
+    setInterval(majHorloge, 1000);
+  </script>
+
+</body>
+</html>

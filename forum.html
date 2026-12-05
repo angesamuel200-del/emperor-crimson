@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORUM</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 20px; color: #000; }
+    .cadre { border: 1px solid #000; padding: 25px; max-width: 520px; margin: 0 auto; }
+    fieldset { border: 2px solid #777; padding: 18px; }
+    legend { padding: 0 8px; }
+    .champ { margin-bottom: 12px; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #000; font-size: 14px;
+    }
+    textarea { height: 90px; resize: vertical; }
+    .civilite label { display: block; margin-left: 80px; }
+    .civilite { display: flex; align-items: flex-start; }
+    .erreur { color: #c00; font-size: 12px; min-height: 14px; display: block; margin-top: 2px; }
+    .invalide { border-color: #c00 !important; }
+    .boutons { text-align: right; margin-top: 8px; }
+    button { padding: 8px 22px; border: 1px solid #000; background: #fff; cursor: pointer; margin-left: 8px; }
+    button:hover { background: #eee; }
+  </style>
+</head>
+<body>
+
+  <div class="cadre">
+    <form method="post" enctype="multipart/form-data" name="sondage" id="sondage" action="Traitement.html" novalidate>
+      <fieldset>
+        <legend>Forum</legend>
+
+        <div class="champ">
+          <input type="text" id="nom" name="nom" placeholder="Votre nom">
+          <span class="erreur" id="err-nom"></span>
+        </div>
+
+        <div class="champ">
+          <input type="text" id="prenoms" name="prenoms" placeholder="Vos Prénoms">
+          <span class="erreur" id="err-prenoms"></span>
+        </div>
+
+        <div class="champ">
+          <select id="age" name="age">
+            <option value="">Âge</option>
+          </select>
+          <span class="erreur" id="err-age"></span>
+        </div>
+
+        <div class="champ">
+          <input type="password" id="mdp" name="mdp" placeholder="Votre Mot de Passe">
+          <span class="erreur" id="err-mdp"></span>
+        </div>
+
+        <div class="champ">
+          <div class="civilite">
+            <span>Civilité :</span>
+            <div>
+              <label><input type="radio" name="civilite" value="Madame"> Madame</label>
+              <label><input type="radio" name="civilite" value="Monsieur"> Monsieur</label>
+              <label><input type="radio" name="civilite" value="Mademoiselle"> Mademoiselle</label>
+            </div>
+          </div>
+          <span class="erreur" id="err-civilite"></span>
+        </div>
+
+        <div class="champ">
+          <textarea id="question" name="question" placeholder="Votre Question"></textarea>
+          <span class="erreur" id="err-question"></span>
+        </div>
+
+        <div class="boutons">
+          <button type="button" id="btnAnnuler">Annuler</button>
+          <button type="submit">Envoyer</button>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <script>
+    var selectAge = document.getElementById("age");
+    for (var i = 10; i <= 100; i++) {
+      var opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = i + " ans";
+      selectAge.appendChild(opt);
+    }
+
+    function setErreur(id, message) {
+      var champ = document.getElementById(id);
+      document.getElementById("err-" + id).textContent = message;
+      if (champ) {
+        if (message) champ.classList.add("invalide");
+        else champ.classList.remove("invalide");
+      }
+      return message === "";
+    }
+
+
+    // ---- Champs OBLIGATOIRES : nom, prénoms, mot de passe, civilité ----
+    function validerNom() {
+      var v = document.getElementById("nom").value.trim();
+      if (v === "") return setErreur("nom", "Le nom est obligatoire.");
+      if (v.length < 2) return setErreur("nom", "Le nom doit contenir au moins 2 caractères.");
+      return setErreur("nom", "");
+    }
+
+    function validerPrenoms() {
+      var v = document.getElementById("prenoms").value.trim();
+      if (v === "") return setErreur("prenoms", "Les prénoms sont obligatoires.");
+      if (v.length < 2) return setErreur("prenoms", "Les prénoms doivent contenir au moins 2 caractères.");
+      return setErreur("prenoms", "");
+    }
+
+    function validerMdp() {
+      var v = document.getElementById("mdp").value;
+      if (v === "") return setErreur("mdp", "Le mot de passe est obligatoire.");
+      return setErreur("mdp", "");
+    }
+
+    function validerCivilite() {
+      var choisi = document.querySelector('input[name="civilite"]:checked');
+      if (!choisi) return setErreur("civilite", "Veuillez choisir votre civilité.");
+      return setErreur("civilite", "");
+    }
+
+    // Validation en direct à la sortie de chaque champ
+    document.getElementById("nom").addEventListener("blur", validerNom);
+    document.getElementById("prenoms").addEventListener("blur", validerPrenoms);
+    document.getElementById("mdp").addEventListener("blur", validerMdp);
+    document.querySelectorAll('input[name="civilite"]').forEach(function (r) {
+      r.addEventListener("change", validerCivilite);
+    });
+
+    // Bouton Envoyer : bloque l'envoi tant que les 4 champs obligatoires ne sont pas valides
+    document.getElementById("sondage").addEventListener("submit", function (e) {
+      var ok = [validerNom(), validerPrenoms(), validerMdp(), validerCivilite()]
+        .every(function (r) { return r; });
+      if (!ok) {
+        e.preventDefault();
+      }
+    });
+
+    // Bouton Annuler
+    function reinitialiser() {
+      document.getElementById("sondage").reset();
+      ["nom", "prenoms", "age", "mdp", "civilite", "question"].forEach(function (id) { setErreur(id, ""); });
+    }
+    document.getElementById("btnAnnuler").addEventListener("click", reinitialiser);
+  </script>
+
+</body>
+</html>
